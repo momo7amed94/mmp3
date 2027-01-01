@@ -23,6 +23,30 @@ mp3 · m4a · wav · flac · ogg
 - حركة واستجابة: انتقال ناعم بين التبويبات، والصف والزرار بيتفاعلوا مع اللمس، واهتزاز خفيف عند الاختيار
 - رقم النسخة بيظهر في الإعدادات وفي شاشة البداية، وكل بناء بياخد رقمه من رقم البناء نفسه
 
+## صور التطبيق
+
+<table>
+<tr>
+<td align="center"><img src="docs/showcase/mmp3-player-dark.png" width="240" alt="شاشة التشغيل"><br><sub>التشغيل</sub></td>
+<td align="center"><img src="docs/showcase/mmp3-library-dark.png" width="240" alt="المكتبة"><br><sub>المكتبة</sub></td>
+<td align="center"><img src="docs/showcase/mmp3-equalizer-dark.png" width="240" alt="إعدادات الصوت"><br><sub>إعدادات الصوت</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center"><img src="docs/showcase/mmp3-player-dark-ar.png" width="240" alt="شاشة التشغيل بالعربي"><br><sub>التشغيل</sub></td>
+<td align="center"><img src="docs/showcase/mmp3-library-dark-ar.png" width="240" alt="المكتبة بالعربي"><br><sub>المكتبة</sub></td>
+<td align="center"><img src="docs/showcase/mmp3-equalizer-dark-ar.png" width="240" alt="إعدادات الصوت بالعربي"><br><sub>إعدادات الصوت</sub></td>
+</tr>
+</table>
+
+## البوستر
+
+<p align="center"><img src="docs/showcase/mmp3-poster-1080x1350.png" width="420" alt="بوستر MMP3"></p>
+
+البوستر بمقاس 1080×1350، وأيقونة التطبيق بالحجم الكبير في `docs/showcase/mmp3-icon.png`.
+
 ## الصلاحيات
 
 - قراءة ملفات الصوت من الجهاز
