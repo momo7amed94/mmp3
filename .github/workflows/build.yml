@@ -25,6 +25,18 @@ jobs:
           find . -maxdepth 1 -name '*.zip' -print0 | sort -zV | while IFS= read -r -d '' archive; do
             unzip -o -q "$archive"
           done
+          # The newest archive carries the whole app source, so a source file
+          # it does not list was left behind by an older one and is dropped.
+          newest=$(find . -maxdepth 1 -name '*.zip' -printf '%f\n' | sort -V | tail -n 1)
+          echo "source archive: $newest"
+          unzip -Z1 "$newest" | grep -E '^(lib/|test/|android/app/src/main/kotlin/)' | LC_ALL=C sort > /tmp/kept.txt
+          find lib test android/app/src/main/kotlin -type f 2>/dev/null | LC_ALL=C sort > /tmp/present.txt
+          LC_ALL=C comm -13 /tmp/kept.txt /tmp/present.txt > /tmp/dropped.txt
+          if [ -s /tmp/dropped.txt ]; then
+            echo "dropping files the newest archive no longer has:"
+            cat /tmp/dropped.txt
+            xargs -r rm -f < /tmp/dropped.txt
+          fi
       - name: Install dependencies
         run: flutter pub get
       - name: Build release APK
