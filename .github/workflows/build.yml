@@ -40,7 +40,21 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
       - name: Build release APK
-        run: flutter build apk --release --target-platform android-arm,android-arm64,android-x64
+        env:
+          MMP3_KEYSTORE: ${{ github.workspace }}/mmp3-release.jks
+          MMP3_STORE_PASSWORD: ${{ secrets.MMP3_STORE_PASSWORD }}
+          MMP3_KEY_ALIAS: ${{ secrets.MMP3_KEY_ALIAS }}
+          MMP3_KEY_PASSWORD: ${{ secrets.MMP3_KEY_PASSWORD }}
+        run: |
+          # The release key, so an install replaces the previous one instead of
+          # being refused. It never lives in the repository.
+          printf '%s' "${{ secrets.MMP3_KEYSTORE_BASE64 }}" | base64 -d > "$MMP3_KEYSTORE"
+          flutter build apk --release \
+            --target-platform android-arm,android-arm64,android-x64 \
+            --build-name=1.0.${{ github.run_number }} \
+            --build-number=${{ github.run_number }} \
+            --dart-define=MMP3_VERSION=1.0.${{ github.run_number }}
+          echo "versionCode ${{ github.run_number }}, versionName 1.0.${{ github.run_number }}"
       - name: Rename artifact
         run: cp build/app/outputs/flutter-apk/app-release.apk mmp3-release.apk
       - uses: actions/upload-artifact@v4
@@ -51,5 +65,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: MMP3 build ${{ github.run_number }}
+          name: MMP3 build ${{ github.run_number }} (versionCode ${{ github.run_number }})
           files: mmp3-release.apk
