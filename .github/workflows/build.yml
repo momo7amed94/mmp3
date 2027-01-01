@@ -19,7 +19,7 @@ jobs:
           channel: stable
       - name: Unpack sources
         run: |
-          if [ -f mmp3-source.zip ]; then unzip -o -q mmp3-source.zip; fi
+          if ls *.zip >/dev/null 2>&1; then unzip -o -q *.zip; fi
       - name: Install dependencies
         run: flutter pub get
       - name: Build release APK
