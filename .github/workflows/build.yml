@@ -28,16 +28,16 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
       - name: Build release APK
-        run: flutter build apk --release --target-platform android-arm64
+        run: flutter build apk --release --target-platform android-arm,android-arm64,android-x64
       - name: Rename artifact
-        run: cp build/app/outputs/flutter-apk/app-release.apk mmp3-release-arm64.apk
+        run: cp build/app/outputs/flutter-apk/app-release.apk mmp3-release.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: mmp3-release-arm64
-          path: mmp3-release-arm64.apk
+          name: mmp3-release
+          path: mmp3-release.apk
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: MMP3 build ${{ github.run_number }}
-          files: mmp3-release-arm64.apk
+          files: mmp3-release.apk
