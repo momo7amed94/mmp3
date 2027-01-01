@@ -22,7 +22,7 @@ jobs:
           channel: stable
       - name: Unpack sources
         run: |
-          for archive in $(ls -1 *.zip | sort -V); do
+          find . -maxdepth 1 -name '*.zip' -print0 | sort -zV | while IFS= read -r -d '' archive; do
             unzip -o -q "$archive"
           done
       - name: Install dependencies
