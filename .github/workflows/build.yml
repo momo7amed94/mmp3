@@ -44,7 +44,9 @@ jobs:
           MMP3_KEYSTORE: ${{ github.workspace }}/mmp3-release.jks
           MMP3_STORE_PASSWORD: ${{ secrets.MMP3_STORE_PASSWORD }}
           MMP3_KEY_ALIAS: ${{ secrets.MMP3_KEY_ALIAS }}
-          MMP3_KEY_PASSWORD: ${{ secrets.MMP3_KEY_PASSWORD }}
+          # A PKCS12 keystore keeps one password for the store and the key, so
+          # the key password is the store password.
+          MMP3_KEY_PASSWORD: ${{ secrets.MMP3_STORE_PASSWORD }}
         run: |
           # The release key, so an install replaces the previous one instead of
           # being refused. It never lives in the repository.
